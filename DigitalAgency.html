@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Goa Digital Agency</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <meta name="description" content="Premium dark-themed agency demo — parallax hero, portfolio, growth chart, and customer engagement samples.">
+
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card-bg: rgba(17,17,19,0.6);
+      --muted:#bfc3c8;
+      --accent:#ec4899; /* pink */
+      --accent-2:#6366f1; /* indigo */
+    }
+
+    html,body{height:100%;}
+    body{font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#e6e6e6;}
+
+    /* parallax layers smoothing */
+    .parallax-layer{transition: transform 0.12s linear; will-change: transform;}
+
+    /* glass card */
+    .glass{background: var(--card-bg); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.04);}
+
+    /* subtle glow for premium feel */
+    .glow{box-shadow: 0 8px 30px rgba(99,102,241,0.12);}
+
+    /* ensure images cover and keep height */
+    .cover-img{object-fit: cover; width:100%; height:100%;}
+
+    /* responsive hero padding */
+    @media (min-width:1024px){.hero-heading{font-size:4.25rem;}}
+    @media (max-width:1023px){.hero-heading{font-size:2.25rem;}}
+
+    /* keep overflow hidden on hero to avoid visible scrollbars for side images */
+    .hero-clip{overflow:hidden}
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- HERO (side-framed parallax) -->
+  <header class="relative h-screen hero-clip flex items-center justify-center">
+    <!-- LEFT FRAME IMAGE (replaceable) -->
+    <!-- Using Unsplash source URLs so images load without you adding files. You can replace these links with your own images later. -->
+    <img id="layer-left" src="leaves.png" alt="left leaves" class="parallax-layer absolute top-0 left-0 h-full object-cover" style="width:60%;object-fit: contain;height: 100%;">
+
+    <!-- RIGHT FRAME IMAGE (replaceable) -->
+    <img id="layer-right" src="trunk.png" alt="right trunk" class="parallax-layer absolute top-0 right-0 h-full object-cover" style="width:60%;object-fit: contain;height: 100%">
+
+    <!-- Dark gradient overlay for contrast -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/60 pointer-events-none"></div>
+
+    <!-- CENTER CONTENT -->
+    <div class="relative z-20 text-center px-6 max-w-3xl">
+      <h1 class="hero-heading font-bold text-white leading-tight mb-4 drop-shadow-lg" id="hero-title" data-aos="fade-up">DIGITAL CREATORS.</h1>
+      <p class="text-lg text-gray-300 mb-6" id="hero-subtitle" data-aos="fade-up" data-aos-delay="120">
+        Premium websites, branding & a loyalty system that keeps customers returning — the kind of digital experience that justifies your investment.
+      </p>
+      <div class="flex items-center justify-center gap-4" data-aos="fade-up" data-aos-delay="240">
+        <a href="#portfolio" class="inline-block px-8 py-3 rounded-full font-semibold shadow-lg glow bg-gradient-to-r from-[var(--accent-2)] to-[var(--accent)] text-white transform hover:scale-[1.03] transition">Explore Our Work</a>
+        <a href="#contact" class="inline-block px-6 py-3 rounded-full font-medium border border-white/8 text-gray-100 hover:bg-white/5 transition">Work With Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="py-20 px-6 bg-[#070708]">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">Our Premium Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+        <!-- Project Card 1 (clickable) -->
+        <a href="https://praveen-tech-guy.github.io/Sheetal/Sheetal.html" target="_blank" class="group block rounded-2xl overflow-hidden glass shadow-lg" data-aos="zoom-in">
+          <div style="height:320px;position:relative;">
+            <img src="retaurant.jpeg" alt="restaurant project" class="cover-img">
+            <div class="absolute bottom-0 left-0 right-0 p-5 bg-black/40 backdrop-blur-sm">
+              <h3 class="text-2xl font-semibold text-white">Restaurant Website</h3>
+              <p class="text-sm text-gray-300 mt-2">Modern, responsive website for a fine-dining experience.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project Card 2 -->
+        <a href="https://praveen-tech-guy.github.io/Cafe-webpage/cafe.html" target="_blank" class="group block rounded-2xl overflow-hidden glass shadow-lg" data-aos="zoom-in" data-aos-delay="120">
+          <div style="height:320px;position:relative;">
+            <img src="cafe.jpeg" alt="cafe project" class="cover-img">
+            <div class="absolute bottom-0 left-0 right-0 p-5 bg-black/40 backdrop-blur-sm">
+              <h3 class="text-2xl font-semibold text-white">Cafe Branding</h3>
+              <p class="text-sm text-gray-300 mt-2">Brand identity & web design for an intimate cafe.</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Project Card 3 -->
+        <a href="https://praveen-tech-guy.github.io/Restaurant-web/index7.html" target="_blank" class="group block rounded-2xl overflow-hidden glass shadow-lg" data-aos="zoom-in" data-aos-delay="240">
+          <div style="height:320px;position:relative;">
+            <img src="hotel.jpeg" alt="hotel project" class="cover-img">
+            <div class="absolute bottom-0 left-0 right-0 p-5 bg-black/40 backdrop-blur-sm">
+              <h3 class="text-2xl font-semibold text-white">Hotel Booking Platform</h3>
+              <p class="text-sm text-gray-300 mt-2">Elegant booking experience for boutique hotels.</p>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH CHART -->
+  <section class="py-20 px-6 bg-[#060607]">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold text-center mb-8" data-aos="fade-up">Our Impact</h2>
+      <p class="text-center text-gray-300 mb-8" data-aos="fade-up" data-aos-delay="120">Projected customer visits when you run weekly loyalty campaigns and targeted updates.</p>
+
+      <div class="glass p-6 rounded-2xl shadow-lg">
+        <canvas id="growthChart" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE UPDATES (visual examples) -->
+  <section class="py-16 px-6 bg-[#070708]">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-white mb-8" data-aos="fade-up">What Your Customers Receive</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass p-6 rounded-2xl shadow-lg" data-aos="fade-up">
+          <h4 class="font-semibold text-white">New Dish Alert</h4>
+          <p class="text-gray-300 mt-2">🥘 "Goan Crab Curry — available this week only!" — Short, urgent, drives visits.</p>
+        </div>
+        <div class="glass p-6 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="120">
+          <h4 class="font-semibold text-white">Happy Hour</h4>
+          <p class="text-gray-300 mt-2">🍹 "Happy Hour Tonight — Buy 1 Get 1 Free" — Timely & engaging.</p>
+        </div>
+        <div class="glass p-6 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="240">
+          <h4 class="font-semibold text-white">Live Event</h4>
+          <p class="text-gray-300 mt-2">🎶 "Live Music Saturday — Book Now" — Makes customers plan visits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section id="contact" class="py-20 px-6 bg-gradient-to-r from-[#0b0228] via-[#28011a] to-[#071034] text-center">
+    <div class="max-w-4xl mx-auto glass p-8 rounded-2xl shadow-lg">
+      <h2 class="text-3xl font-bold text-white mb-4" data-aos="fade-up">Ready to turn visitors into daily customers?</h2>
+      <p class="text-gray-300 mb-6" data-aos="fade-up" data-aos-delay="120">Let's build a premium digital experience & loyalty system that earns back your investment.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://wa.me/+917028115061" target="_blank" class="inline-block px-8 py-3 rounded-full font-semibold bg-[var(--accent)] text-black">Contact on WhatsApp</a>
+        <a href="#portfolio" class="inline-block px-8 py-3 rounded-full font-medium border border-white/8 text-white hover:bg-white/5">See Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-6 text-center text-sm text-gray-500">
+    © 2025 Goa Digital Agency — All Rights Reserved.
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    AOS.init({duration:700,once:true});
+
+    // Parallax side framing
+    const left = document.getElementById('layer-left');
+    const right = document.getElementById('layer-right');
+    const heroTitle = document.getElementById('hero-title');
+    const heroSub = document.getElementById('hero-subtitle');
+
+    window.addEventListener('scroll', ()=>{
+      const s = window.scrollY;
+      if(left) left.style.transform = `translateX(${Math.max(-s * 0.8, -60)}px) translateY(${s * 0.3}px)`;
+      if(right) right.style.transform = `translateX(${Math.min(s * 0.8, 60)}px) translateY(${s * 0.3}px)`;
+      if(heroTitle) heroTitle.style.transform = `translateY(${s * 0.04}px)`;
+      if(heroSub) heroSub.style.transform = `translateY(${s * 0.025}px)`;
+    });
+
+    // Growth Chart (dark theme)
+    const ctx = document.getElementById('growthChart').getContext('2d');
+    const grad = ctx.createLinearGradient(0,0,0,220);
+    grad.addColorStop(0,'rgba(236,72,153,0.35)');
+    grad.addColorStop(1,'rgba(99,102,241,0.12)');
+
+    new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'],
+        datasets:[{
+          label:'Customer Visits',
+          data:[20,38,65,98,140,180],
+          borderColor:'rgba(236,72,153,1)',
+          backgroundColor:grad,
+          fill:true,
+          tension:0.36,
+          pointRadius:4,
+          pointBackgroundColor:'rgba(236,72,153,1)'
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{grid:{display:false}, ticks:{color:'#cfd3d8'}},
+          y:{grid:{color:'rgba(255,255,255,0.03)'}, ticks:{color:'#cfd3d8'}, beginAtZero:true}
+        }
+      }
+    });
+  </script>
+</body>
+</html>
